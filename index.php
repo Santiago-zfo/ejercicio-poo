@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 foreach (['TicketException', 'Estado', 'Prioridad', 'Usuario',
           'AtencionInterface', 'Tecnico', 'Ticket', 'MesaDeAyuda'] as $clase) {
-    require_once _DIR_ . "/src/$clase.php";
+   require_once __DIR__ . "/src/$clase.php";
 }
 
 function intentar(string $caso, callable $accion): void
