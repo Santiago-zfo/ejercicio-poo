@@ -5,12 +5,11 @@ declare(strict_types=1);
 class Tecnico implements AtencionInterface
 {
     public function __construct(
-        private readonly int $id,
-        private readonly string $nombre,
-        private readonly string $especialidad
-    ) {
-    }
-
+    private int $id,
+    private string $nombre,
+    private string $especialidad
+) {
+}
     public function asignar(Ticket $ticket): void
     {
         $ticket->asignarTecnico($this);

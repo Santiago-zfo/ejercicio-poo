@@ -5,9 +5,9 @@ declare(strict_types=1);
 final class Usuario
 {
     public function __construct(
-        private readonly int $id,
-        private readonly string $nombre,
-        private readonly string $area
+        private int $id,
+        private string $nombre,
+        private string $area
     ) {
     }
 

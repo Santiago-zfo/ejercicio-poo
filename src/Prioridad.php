@@ -2,10 +2,12 @@
 // src/Prioridad.php
 declare(strict_types=1);
 
-enum Prioridad: string
+final class Prioridad
 {
-    case BAJA    = 'Baja';
-    case MEDIA   = 'Media';
-    case ALTA    = 'Alta';
-    case CRITICA = 'Crítica';
+    public const BAJA    = 'Baja';
+    public const MEDIA   = 'Media';
+    public const ALTA    = 'Alta';
+    public const CRITICA = 'Crítica';
+
+    public const VALIDAS = [self::BAJA, self::MEDIA, self::ALTA, self::CRITICA];
 }

@@ -1,6 +1,7 @@
 <?php
 // index.php
 declare(strict_types=1);
+header('Content-Type: text/plain; charset=utf-8');
 
 foreach (['TicketException', 'Estado', 'Prioridad', 'Usuario',
           'AtencionInterface', 'Tecnico', 'Ticket', 'MesaDeAyuda'] as $clase) {

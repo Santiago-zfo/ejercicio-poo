@@ -2,10 +2,10 @@
 // src/Estado.php
 declare(strict_types=1);
 
-enum Estado: string
+final class Estado
 {
-    case ABIERTO     = 'Abierto';
-    case EN_ATENCION = 'En atención';
-    case RESUELTO    = 'Resuelto';
-    case CERRADO     = 'Cerrado';
+    public const ABIERTO     = 'Abierto';
+    public const EN_ATENCION = 'En atención';
+    public const RESUELTO    = 'Resuelto';
+    public const CERRADO     = 'Cerrado';
 }

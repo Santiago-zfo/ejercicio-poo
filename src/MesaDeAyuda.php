@@ -8,9 +8,8 @@ class MesaDeAyuda
     private array $tickets = [];
     private int $consecutivo = 0;
 
-    public function reportar(Usuario $usuario, string $asunto, Prioridad $prioridad): Ticket
+    public function reportar(Usuario $usuario, string $asunto, string $prioridad): Ticket
     {
-        // Se valida antes de avanzar el consecutivo, para no dejar huecos en los códigos
         $codigo = sprintf('TKT-%03d', $this->consecutivo + 1);
         $ticket = new Ticket($codigo, $usuario, $asunto, $prioridad);
         $this->consecutivo++;

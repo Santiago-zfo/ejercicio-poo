@@ -4,20 +4,23 @@ declare(strict_types=1);
 
 class Ticket
 {
-    private Estado $estado = Estado::ABIERTO;
+    private string $estado = Estado::ABIERTO;
     private ?Tecnico $tecnico = null;
     private ?string $solucion = null;
-    private readonly string $asunto;
+    private string $asunto;
 
     public function __construct(
-        private readonly string $codigo,
-        private readonly Usuario $usuario,
+        private string $codigo,
+        private Usuario $usuario,
         string $asunto,
-        private readonly Prioridad $prioridad
+        private string $prioridad
     ) {
         $asunto = trim($asunto);
         if ($asunto === '') {
             throw new TicketException('El asunto es obligatorio');
+        }
+        if (!in_array($prioridad, Prioridad::VALIDAS, true)) {
+            throw new TicketException('La prioridad es inválida');
         }
         $this->asunto = $asunto;
     }
@@ -52,7 +55,7 @@ class Ticket
         }
         if ($this->estado !== Estado::EN_ATENCION) {
             throw new TicketException(
-                "El ticket {$this->codigo} no está en atención (estado: {$this->estado->value})"
+                "El ticket {$this->codigo} no está en atención (estado: {$this->estado})"
             );
         }
         $this->solucion = trim($diagnostico);
@@ -63,7 +66,7 @@ class Ticket
     {
         if ($this->estado !== Estado::RESUELTO) {
             throw new TicketException(
-                "No se puede cerrar {$this->codigo} porque no ha sido resuelto (estado: {$this->estado->value})"
+                "No se puede cerrar {$this->codigo} porque no ha sido resuelto (estado: {$this->estado})"
             );
         }
         $this->estado = Estado::CERRADO;
@@ -72,8 +75,8 @@ class Ticket
     public function getCodigo(): string { return $this->codigo; }
     public function getUsuario(): Usuario { return $this->usuario; }
     public function getAsunto(): string { return $this->asunto; }
-    public function getPrioridad(): Prioridad { return $this->prioridad; }
-    public function getEstado(): Estado { return $this->estado; }
+    public function getPrioridad(): string { return $this->prioridad; }
+    public function getEstado(): string { return $this->estado; }
     public function getTecnico(): ?Tecnico { return $this->tecnico; }
     public function getSolucion(): ?string { return $this->solucion; }
 
@@ -83,9 +86,9 @@ class Ticket
         return sprintf(
             '%s [%s] %s | %s | usuario=%s | técnico=%s',
             $this->codigo,
-            $this->estado->value,
+            $this->estado,
             $this->asunto,
-            $this->prioridad->value,
+            $this->prioridad,
             $this->usuario->getNombre(),
             $tecnico
         );
