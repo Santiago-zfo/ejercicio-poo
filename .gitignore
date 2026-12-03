@@ -1,0 +1,21 @@
+# Dependencias de Composer (si algún día lo usan)
+/vendor/
+
+# Editores e IDEs
+.idea/
+.vscode/
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Variables de entorno y datos sensibles
+.env
+
+# PHPUnit (si agregan pruebas)
+.phpunit.result.cache
